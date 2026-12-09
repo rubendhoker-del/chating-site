@@ -2,38 +2,233 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#7046b8">
-  <title>Chating 💜</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #f3edff;
-      color: #38245b;
-      font-family: Arial, sans-serif;
-      text-align: center;
-    }
-    .card {
-      background: white;
-      padding: 40px;
-      margin: 20px;
-      border-radius: 25px;
-      box-shadow: 0 8px 30px #60409022;
-    }
-    h1 { color: #7046b8; font-size: 38px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7046b8">
+<title>✦ Chating</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4efff;color:#302344;font-family:Arial,sans-serif}
+main{width:min(440px,92%);margin:65px auto;background:white;
+padding:28px;border-radius:22px;box-shadow:0 10px 35px #60409020}
+h1{text-align:center;color:#7046b8;font-size:34px}
+p{text-align:center;color:#756985;line-height:1.5}
+input{width:100%;padding:13px;margin:7px 0 15px;
+border:1px solid #d9cbed;border-radius:10px;font-size:15px}
+button{width:100%;padding:13px;background:#7046b8;color:white;
+border:0;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer;margin:5px 0}
+button.secondary{background:#eee7fb;color:#55318f}
+button:disabled{opacity:.5}
+label{font-size:13px;font-weight:bold}
+#status{padding:10px;background:#f5efff;border-radius:10px;
+font-size:13px;overflow-wrap:anywhere}
+#account{display:none}
+</style>
 </head>
 <body>
-  <main class="card">
-    <h1>✦ Chating</h1>
-    <h2>Welkom bij Chating 💜</h2>
-    <p>Jouw nieuwe chatwereld komt eraan!</p>
-    <p>Vrienden, groepen en berichten op al je apparaten.</p>
-    <p><strong>Binnenkort online!</strong></p>
-  </main>
+
+<main>
+<h1>✦ Chating</h1>
+<p>Welkom bij jouw eigen chatwereld! 💜</p>
+
+<section id="login">
+<h2 id="heading">Inloggen</h2>
+
+<form id="authForm">
+<label for="email">E-mailadres</label>
+<input id="email" type="email" required placeholder="Jouw e-mailadres">
+
+<label for="password">Wachtwoord</label>
+<input id="password" type="password" minlength="10"
+required placeholder="Minstens 10 tekens">
+
+<button id="submitButton" type="submit">Inloggen</button>
+</form>
+
+<button class="secondary" id="toggle">
+Nog geen account? Registreren
+</button>
+</section>
+
+<section id="account">
+<h2>Je bent ingelogd! 🎉</h2>
+<p>Welkom bij Chating.</p>
+
+<label for="username">Jouw Chating-gebruikersnaam</label>
+<input id="username" maxlength="24" placeholder="Kies een gebruikersnaam">
+<button id="saveName">Gebruikersnaam opslaan</button>
+
+<button class="secondary" id="logout">Uitloggen</button>
+</section>
+
+<p id="status">Chating wordt gestart...</p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+// Vul hier je eigen gegevens in.
+// Gebruik uitsluitend je Project URL en sb_publishable_-sleutel.
+// NOOIT een sb_secret_-sleutel of databasewachtwoord!
+
+https://rdjdetwnbvwnybtnwgxj.supabase.co/rest/v1/
+sb_publishable_EIYqBCzWKU9PTdY6HUBuWg__KPX6X4y
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let registering = false;
+let currentUser = null;
+
+const $ = id => document.getElementById(id);
+
+function status(text){
+  $("status").textContent = text;
+}
+
+function showLogin(){
+  $("login").style.display = "block";
+  $("account").style.display = "none";
+}
+
+async function showAccount(){
+  const {data,error} = await client.auth.getUser();
+
+  if(error || !data.user){
+    showLogin();
+    return;
+  }
+
+  currentUser = data.user;
+
+  const {data:profile,error:profileError} = await client
+    .from("profiles")
+    .select("username")
+    .eq("id",currentUser.id)
+    .maybeSingle();
+
+  if(profileError){
+    status("Profiel laden mislukt: " + profileError.message);
+    return;
+  }
+
+  if(!profile){
+    status("Je profiel bestaat nog niet. Controleer de database-instellingen.");
+    return;
+  }
+
+  $("username").value = profile.username;
+  $("login").style.display = "none";
+  $("account").style.display = "block";
+  status("Je bent veilig aangemeld bij Chating! 💜");
+}
+
+$("toggle").onclick = () => {
+  registering = !registering;
+  $("heading").textContent = registering ? "Account maken" : "Inloggen";
+  $("submitButton").textContent = registering ? "Registreren" : "Inloggen";
+  $("toggle").textContent = registering
+    ? "Ik heb al een account"
+    : "Nog geen account? Registreren";
+  $("password").autocomplete = registering
+    ? "new-password"
+    : "current-password";
+  status("Vul je gegevens in.");
+};
+
+$("authForm").onsubmit = async event => {
+  event.preventDefault();
+
+  const email = $("email").value.trim();
+  const password = $("password").value;
+
+  if(password.length < 10){
+    status("Gebruik minstens 10 tekens voor je wachtwoord.");
+    return;
+  }
+
+  $("submitButton").disabled = true;
+
+  try {
+    if(registering){
+      const {data,error} = await client.auth.signUp({
+        email,
+        password,
+        options:{
+          emailRedirectTo: window.location.origin
+        }
+      });
+
+      if(error) throw error;
+
+      if(data.session){
+        await showAccount();
+      }else{
+        status("Account aangemaakt! Controleer je e-mail en bevestig je adres. Log daarna in bij Chating.");
+        registering = false;
+      }
+    }else{
+      const {error} = await client.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if(error) throw error;
+
+      await showAccount();
+    }
+  }catch(error){
+    status("Er ging iets mis: " + error.message);
+  }finally{
+    $("submitButton").disabled = false;
+  }
+};
+
+$("saveName").onclick = async () => {
+  const name = $("username").value.trim();
+
+  if(name.length < 2 || name.length > 24){
+    status("Je gebruikersnaam moet 2 tot 24 tekens hebben.");
+    return;
+  }
+
+  const {error} = await client
+    .from("profiles")
+    .update({username:name})
+    .eq("id",currentUser.id);
+
+  if(error){
+    status("Opslaan mislukt. Misschien is die naam al gebruikt: " + error.message);
+    return;
+  }
+
+  status("Je Chating-gebruikersnaam is opgeslagen! 💜");
+};
+
+$("logout").onclick = async () => {
+  await client.auth.signOut();
+  currentUser = null;
+  showLogin();
+  status("Je bent uitgelogd.");
+};
+
+async function start(){
+  if(SUPABASE_URL.includes("PLAK_HIER") ||
+     SUPABASE_KEY.includes("PLAK_HIER")){
+    status("Vul eerst je Supabase Project URL en Publishable key in de code in.");
+    return;
+  }
+
+  await showAccount();
+
+  const {data} = await client.auth.getSession();
+  if(!data.session) showLogin();
+}
+
+start();
+</script>
 </body>
 </html>
+

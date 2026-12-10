@@ -1,898 +1,269 @@
-
-<!DOCTYPE html>
-<html lang="nl">
-<link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png">
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/icon-192.png">
-<link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#ffffff">
 <!DOCTYPE html>
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#7046b8">
-
 <link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="manifest" href="/manifest.webmanifest">
-
-<title>✦ Chating</title>
- <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#7046b8">
 <title>✦ Chating</title>
 <style>
+:root{--page-bg:#f5f1fc;--purple:#7046b8;--purple-dark:#55318f;--purple-pale:#eee7fb;--border:#e8e0f2;--muted:#847991;--ink:#302344}
 *{box-sizing:border-box}
-body{margin:0;background:#f5f1fc;color:#302344;font-family:Arial,sans-serif}
-button,input{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
+body{margin:0;background:var(--page-bg);color:var(--ink);font-family:Arial,sans-serif;transition:background .2s}
+button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
 .auth{min-height:100vh;display:grid;place-items:center;padding:20px}
-.auth-card,.card{background:white;border:1px solid #e8e0f2;border-radius:20px;padding:22px;box-shadow:0 8px 28px #50308012}
-.auth-card{width:min(440px,100%)}
-.brand{text-align:center;color:#7046b8;font-size:30px;font-weight:bold;margin-bottom:12px}
-h1,h2,h3{color:#55318f}
-.center{text-align:center}
-.muted{color:#847991;font-size:13px;line-height:1.5}
-.field{margin:13px 0}
-label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}
-input{width:100%;padding:12px;border:1px solid #dcd1eb;border-radius:10px;outline:none}
+.auth-card,.card{background:white;border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:0 7px 25px #50308010}
+.auth-card{width:min(440px,100%)}.brand{text-align:center;color:var(--purple);font-size:29px;font-weight:bold;margin-bottom:12px}
+h1,h2,h3{color:var(--purple-dark)}.center{text-align:center}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.field{margin:13px 0}label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}
+input{width:100%;padding:12px;border:1px solid #dcd1eb;border-radius:10px;outline:none;background:white;color:var(--ink)}
 input:focus{border-color:#8d68c5;box-shadow:0 0 0 3px #8d68c522}
-.btn{border:0;background:#7046b8;color:white;border-radius:10px;padding:11px 15px;font-weight:bold}
-.btn:hover{background:#55318f}
-.btn.secondary{background:#eee7fb;color:#55318f}
-.btn.ghost{background:white;color:#655878;border:1px solid #e6deef}
-.btn.danger{background:#fff0f1;color:#a33e52}
-.full{width:100%}
-.tabs{display:flex;gap:8px;margin:15px 0}
-.tabs button{flex:1}
+.btn{border:0;background:var(--purple);color:white;border-radius:10px;padding:11px 15px;font-weight:bold}.btn:hover{background:var(--purple-dark)}
+.btn.secondary{background:var(--purple-pale);color:var(--purple-dark)}.btn.ghost{background:white;color:#655878;border:1px solid var(--border)}
+.btn.danger{background:#fff0f1;color:#a33e52}.full{width:100%}.tabs{display:flex;gap:8px;margin:15px 0}.tabs button{flex:1}
 .notice{background:#f2ecfc;color:#60458a;border-radius:10px;padding:11px;font-size:12px;line-height:1.5;margin-top:12px;overflow-wrap:anywhere}
-.notice.error{background:#fff0f1;color:#a33e52}
-.notice.success{background:#eaf8ef;color:#247348}
+.notice.error{background:#fff0f1;color:#a33e52}.notice.success{background:#eaf8ef;color:#247348}
 .app{min-height:100vh;display:grid;grid-template-columns:220px minmax(0,1fr)}
-.sidebar{background:white;border-right:1px solid #e8e0f2;padding:20px 13px;display:flex;flex-direction:column;gap:18px}
-.sidebar .brand{text-align:left;font-size:23px}
-.nav{display:grid;gap:6px}
+.sidebar{background:white;border-right:1px solid var(--border);padding:20px 13px;display:flex;flex-direction:column;gap:18px}
+.sidebar .brand{text-align:left;font-size:23px}.nav{display:grid;gap:6px}
 .nav button{border:0;background:transparent;text-align:left;padding:12px;border-radius:11px;color:#6d617b;font-weight:bold}
-.nav button.active,.nav button:hover{background:#eee7fb;color:#55318f}
-.main{min-width:0}
-.topbar{height:68px;background:white;border-bottom:1px solid #e8e0f2;display:flex;align-items:center;justify-content:space-between;padding:0 22px}
-.topbar h2{margin:0;font-size:19px}
-.content{max-width:1050px;margin:auto;padding:22px}
-.hero{background:linear-gradient(115deg,#6941b2,#9875d0);color:white;padding:23px;border-radius:19px;margin-bottom:16px}
-.hero h2{color:white;margin:0 0 7px}
-.hero p{margin:0;color:#f0e9fb}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.card{margin-bottom:13px;min-width:0}
-.item{display:flex;align-items:center;gap:10px;border:1px solid #e8e0f2;border-radius:12px;padding:10px;margin:8px 0}
-.avatar{width:38px;height:38px;flex:0 0 38px;border-radius:13px;background:#e8ddfa;color:#573991;display:grid;place-items:center;font-weight:bold}
-.grow{flex:1;min-width:0}
-.item strong{display:block;font-size:13px}
-.item small{font-size:11px;color:#847991}
-.empty{padding:24px;text-align:center;border:1px dashed #d9cde9;border-radius:13px;color:#847991}
-.chat-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:12px;min-height:500px}
-.chat-list{max-height:620px;overflow:auto}
-.chat-entry{padding:11px;border:1px solid #e8e0f2;border-radius:12px;margin:7px 0;cursor:pointer}
-.chat-entry.active{background:#f6f1ff;border-color:#b9a2df}
-.chat-entry strong{font-size:13px}
-.chat-entry small{display:block;color:#847991;font-size:11px;margin-top:4px}
-.chat-window{display:flex;flex-direction:column;padding:0;overflow:hidden;min-height:490px}
-.chat-head{padding:14px;border-bottom:1px solid #e8e0f2}
-.messages{flex:1;min-height:280px;max-height:430px;overflow:auto;background:#fcfaff;padding:14px;display:flex;flex-direction:column;gap:9px}
-.bubble{align-self:flex-start;max-width:80%;background:#eee8f8;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
-.bubble.mine{align-self:flex-end;background:#7650bd;color:white}
-.bubble small{display:block;font-size:10px;opacity:.7;margin-top:5px}
-.composer{display:flex;gap:7px;padding:11px;border-top:1px solid #e8e0f2}
-.composer input{flex:1;min-width:0}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#302344;color:white;padding:11px 16px;border-radius:11px;font-size:12px;z-index:10;max-width:90%}
+.nav button.active,.nav button:hover{background:var(--purple-pale);color:var(--purple-dark)}
+.main{min-width:0}.topbar{min-height:70px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:10px 22px;gap:12px}
+.topbar h2{margin:2px 0 0;font-size:19px}.top-brand{font-size:12px;color:var(--purple);font-weight:bold;letter-spacing:.3px}
+.top-actions{display:flex;align-items:center;gap:8px}.icon-btn{width:42px;height:42px;border:0;border-radius:50%;background:var(--purple-pale);color:var(--purple-dark);font-size:25px;line-height:1;display:grid;place-items:center}
+.icon-btn:hover{background:#e2d5f7}.menu-wrap{position:relative}.more-menu{position:absolute;right:0;top:49px;z-index:20;width:190px;background:white;border:1px solid var(--border);border-radius:13px;padding:6px;box-shadow:0 10px 30px #30234422}
+.more-menu button{display:block;width:100%;text-align:left;border:0;background:white;color:var(--ink);padding:12px;border-radius:9px}.more-menu button:hover{background:var(--purple-pale)}
+.content{max-width:980px;margin:auto;padding:20px}.card{margin-bottom:13px;min-width:0}.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.section-title h3{margin:0}
+.contact-list{display:grid;gap:7px}.contact-row{width:100%;display:flex;align-items:center;gap:11px;padding:12px;border:1px solid var(--border);border-radius:13px;background:white;text-align:left;color:var(--ink)}
+.contact-row:hover{background:#faf8ff;border-color:#cdbce8}.avatar{width:43px;height:43px;flex:0 0 43px;border-radius:50%;background:#e8ddfa;color:#573991;display:grid;place-items:center;font-weight:bold}
+.grow{flex:1;min-width:0}.contact-row strong{display:block;font-size:14px}.contact-row small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.empty{padding:24px;text-align:center;border:1px dashed #d9cde9;border-radius:13px;color:var(--muted);line-height:1.5}
+.group-row{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--border);border-radius:12px;margin:7px 0}
+.chat-window{display:flex;flex-direction:column;padding:0;overflow:hidden;min-height:440px}.chat-head{padding:13px 15px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.chat-head h3{margin:0;font-size:16px}.back-btn{border:0;background:var(--purple-pale);color:var(--purple-dark);width:38px;height:38px;border-radius:50%;font-size:22px}
+.messages{flex:1;min-height:280px;max-height:58vh;overflow:auto;background:#fcfaff;padding:14px;display:flex;flex-direction:column;gap:9px}
+.bubble{align-self:flex-start;max-width:82%;background:#eee8f8;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap}
+.bubble.mine{align-self:flex-end;background:#7650bd;color:white}.bubble small{display:block;font-size:10px;opacity:.7;margin-top:5px}
+.composer{display:flex;gap:7px;padding:11px;border-top:1px solid var(--border);background:white}.composer input{flex:1;min-width:0}
+.code-box{display:flex;align-items:center;gap:9px;flex-wrap:wrap;background:#f7f3fd;border:1px dashed #cbb8e8;border-radius:12px;padding:14px;margin:10px 0}
+.friend-code{font-size:23px;font-weight:bold;letter-spacing:3px;color:var(--purple-dark);overflow-wrap:anywhere}
+.color-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.color-choice{border:2px solid transparent;border-radius:13px;background:white;padding:8px;text-align:center;color:var(--ink);font-size:12px}.color-choice span{display:block;height:48px;border-radius:8px;margin-bottom:7px;border:1px solid #00000012}.color-choice.selected{border-color:var(--purple)}
+.member-choice{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid var(--border);border-radius:11px;margin:7px 0}.member-choice input{width:18px;height:18px;flex:0 0 auto;accent-color:var(--purple)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#302344;color:white;padding:11px 16px;border-radius:11px;font-size:12px;z-index:50;max-width:90%;box-shadow:0 5px 20px #0002}
 @media(max-width:740px){
- .app{grid-template-columns:1fr}
- .sidebar{display:none}
- .content{padding:14px 11px}
- .topbar{padding:0 13px}
- .chat-layout{grid-template-columns:1fr}
- .chat-list{max-height:190px}
- .chat-window{min-height:420px}
- .grid{grid-template-columns:1fr}
+ .app{grid-template-columns:1fr}.sidebar{display:none}.content{padding:13px 10px}.topbar{padding:9px 12px}.chat-window{min-height:calc(100vh - 105px)}
+ .messages{max-height:none;min-height:250px}.color-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.contact-row{padding:10px}
 }
 </style>
 </head>
 <body>
-
-<!-- INLOGGEN EN REGISTREREN -->
 <div id="authScreen" class="auth">
  <section class="auth-card">
   <div class="brand">✦ Chating</div>
   <h1 class="center">Welkom bij Chating 💜</h1>
   <p class="muted center">Jouw eigen chatwereld.</p>
-
   <div class="tabs">
    <button id="loginTab" class="btn">Inloggen</button>
    <button id="signupTab" class="btn secondary">Registreren</button>
   </div>
-
   <form id="authForm">
    <div id="usernameField" class="field hidden">
-    <label for="usernameInput">Chating-gebruikersnaam</label>
-    <input id="usernameInput" maxlength="24" placeholder="Bijvoorbeeld Alex">
+    <label for="usernameInput">Chating-naam</label>
+    <input id="usernameInput" maxlength="24" placeholder="Bijvoorbeeld Alex" autocomplete="nickname">
    </div>
-   <div class="field">
-    <label for="emailInput">E-mailadres</label>
-    <input id="emailInput" type="email" required autocomplete="email" placeholder="jij@voorbeeld.nl">
-   </div>
-   <div class="field">
-    <label for="passwordInput">Wachtwoord</label>
-    <input id="passwordInput" type="password" minlength="10" required autocomplete="current-password" placeholder="Minstens 10 tekens">
-   </div>
+   <div class="field"><label for="emailInput">E-mailadres</label><input id="emailInput" type="email" required autocomplete="email" placeholder="jij@voorbeeld.nl"></div>
+   <div class="field"><label for="passwordInput">Wachtwoord</label><input id="passwordInput" type="password" minlength="10" required autocomplete="current-password" placeholder="Minstens 10 tekens"></div>
    <button id="authButton" class="btn full" type="submit">Inloggen</button>
   </form>
   <div id="authMessage" class="notice">Vul je gegevens in om verder te gaan.</div>
  </section>
 </div>
 
-<!-- CHATING-APP -->
 <div id="appScreen" class="app hidden">
  <aside class="sidebar">
   <div class="brand">✦ Chating</div>
   <nav class="nav">
-   <button data-page="home" class="active">⌂ &nbsp; Overzicht</button>
-   <button data-page="chats">▤ &nbsp; Chats</button>
-   <button data-page="people">♧ &nbsp; Vrienden zoeken</button>
+   <button data-page="chats" class="active">▤ &nbsp; Chats</button>
    <button data-page="groups">▦ &nbsp; Groepen</button>
-   <button data-page="profile">◉ &nbsp; Profiel</button>
+   <button data-page="account">◉ &nbsp; Accountinfo</button>
   </nav>
   <button id="logoutButton" class="btn ghost full" style="margin-top:auto">Uitloggen</button>
   <p class="muted">Testversie van Chating. Gebruik voorlopig alleen testaccounts van jezelf of mensen die je kent.</p>
  </aside>
-
  <main class="main">
   <header class="topbar">
-   <h2 id="pageTitle">Overzicht</h2>
-   <button id="newChatButton" class="btn secondary">＋ Chat</button>
+   <div><div class="top-brand">✦ CHATING</div><h2 id="pageTitle">Chats</h2></div>
+   <div class="top-actions">
+    <button id="addContactButton" class="icon-btn" type="button" aria-label="Iemand toevoegen" title="Iemand toevoegen">＋</button>
+    <div class="menu-wrap">
+     <button id="moreButton" class="icon-btn" type="button" aria-label="Meer opties" title="Meer opties">⋮</button>
+     <div id="moreMenu" class="more-menu hidden">
+      <button type="button" data-menu-page="background">🎨 &nbsp; Achtergrond</button>
+      <button type="button" data-menu-page="groups">👥 &nbsp; Groep maken</button>
+      <button type="button" data-menu-page="account">ℹ️ &nbsp; Accountinfo</button>
+     </div>
+    </div>
+   </div>
   </header>
   <div id="content" class="content"></div>
  </main>
 </div>
- </main>
-</div>
-
-<div id="toast" class="toast hidden"></div>
 <div id="toast" class="toast hidden"></div>
 
-<!-- Supabase-bibliotheek -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
-// ===========================================
-// VUL HIER JE EIGEN SUPABASE-GEGEVENS IN
-// Gebruik Project URL en sb_publishable_-sleutel.
-// Gebruik NOOIT een sb_secret_-sleutel.
-// ===========================================
-
+// Dit zijn dezelfde Supabase-projectgegevens uit je vorige versie.
+// Gebruik in je website alleen een sb_publishable_-sleutel, nooit een sb_secret_-sleutel.
 const SUPABASE_URL = "https://rdjdetwnbvwnybtnwgxj.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_EIYqBCzWKU9PTdY6HUBuWg__KPX6X4y";
 
-// ===========================================
-// CHATING-CODE
-// ===========================================
-
 (() => {
 "use strict";
-
 const $ = id => document.getElementById(id);
-const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
- "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
-})[c]);
+const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const initials = name => String(name || "?").trim().split(/\s+/).slice(0,2).map(p => p[0] || "").join("").toUpperCase() || "?";
+let db=null, mode="login", currentUser=null, currentProfile=null, contacts=[], conversations=[], activeConversationId=null, realtimeChannel=null, busy=false, selectedGroupMemberIds=[];
+const backgrounds=[
+ {name:"Lila",value:"#f5f1fc"},{name:"Blauw",value:"#eff6ff"},{name:"Roze",value:"#fff1f5"},
+ {name:"Groen",value:"#eff8f1"},{name:"Geel",value:"#fff9e8"},{name:"Grijs",value:"#f2f3f5"}
+];
 
-const initials = name =>
- String(name || "?").trim().split(/\s+/).slice(0,2)
- .map(part => part[0] || "").join("").toUpperCase() || "?";
-
-let db = null;
-let mode = "login";
-let currentUser = null;
-let currentProfile = null;
-let conversations = [];
-let activeConversationId = null;
-let realtimeChannel = null;
-let currentPage = "home";
-let busy = false;
-
-function configured() {
- return SUPABASE_URL.startsWith("https://") &&
-  SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_") &&
-  !SUPABASE_URL.includes("VUL_HIER");
-}
-
-function authMessage(text, type="normal") {
- const box = $("authMessage");
- box.className = "notice" +
-  (type === "error" ? " error" : type === "success" ? " success" : "");
- box.textContent = text;
-}
-
+function configured(){return SUPABASE_URL.startsWith("https://") && SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_");}
+function authMessage(text,type="normal"){$("authMessage").className="notice"+(type==="error"?" error":type==="success"?" success":"");$("authMessage").textContent=text;}
 let toastTimer;
-function toast(text) {
- $("toast").textContent = text;
- $("toast").classList.remove("hidden");
- clearTimeout(toastTimer);
- toastTimer = setTimeout(() => $("toast").classList.add("hidden"), 3000);
-}
+function toast(text){$("toast").textContent=text;$("toast").classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),3200);}
+function setMode(next){mode=next;$("loginTab").className=mode==="login"?"btn":"btn secondary";$("signupTab").className=mode==="signup"?"btn":"btn secondary";$("usernameField").classList.toggle("hidden",mode!=="signup");$("authButton").textContent=mode==="signup"?"Account maken":"Inloggen";$("passwordInput").autocomplete=mode==="signup"?"new-password":"current-password";authMessage(mode==="signup"?"Kies een Chating-naam en gebruik je eigen e-mailadres.":"Log in met je e-mailadres en wachtwoord.");}
+function applyBackground(value){const chosen=backgrounds.find(x=>x.value===value)?value:backgrounds[0].value;document.documentElement.style.setProperty("--page-bg",chosen);try{localStorage.setItem("chating_background",chosen);}catch(e){}}
+function loadBackground(){try{applyBackground(localStorage.getItem("chating_background")||backgrounds[0].value);}catch(e){applyBackground(backgrounds[0].value);}}
+function closeMenu(){$("moreMenu").classList.add("hidden");}
+function stopRealtime(){if(realtimeChannel&&db){db.removeChannel(realtimeChannel);realtimeChannel=null;}}
 
-function setMode(nextMode) {
- mode = nextMode;
- $("loginTab").className = mode === "login" ? "btn" : "btn secondary";
- $("signupTab").className = mode === "signup" ? "btn" : "btn secondary";
- $("usernameField").classList.toggle("hidden", mode !== "signup");
- $("authButton").textContent = mode === "signup" ? "Account maken" : "Inloggen";
- $("passwordInput").autocomplete = mode === "signup" ? "new-password" : "current-password";
-
- authMessage(
-  mode === "signup"
-   ? "Kies een gebruikersnaam en gebruik je eigen e-mailadres."
-   : "Log in met je e-mailadres en wachtwoord."
- );
-}
-
-async function handleAuthentication(event) {
+async function handleAuthentication(event){
  event.preventDefault();
-
- if (!configured()) {
-  authMessage(
-   "De Supabase-gegevens ontbreken. Vul bovenaan in de code je Project URL en sb_publishable_-sleutel in.",
-   "error"
-  );
-  return;
- }
-
- const email = $("emailInput").value.trim();
- const password = $("passwordInput").value;
-
- if (!email || password.length < 10) {
-  authMessage("Vul je e-mailadres en een wachtwoord van minstens 10 tekens in.", "error");
-  return;
- }
-
- if (busy) return;
- busy = true;
- $("authButton").disabled = true;
-
- try {
-  if (mode === "signup") {
-   const username = $("usernameInput").value.trim().replace(/\s+/g, " ");
-
-   if (username.length < 2 || username.length > 24) {
-    authMessage("Je gebruikersnaam moet 2 tot 24 tekens hebben.", "error");
-    return;
-   }
-
-   const { data, error } = await db.auth.signUp({
-    email,
-    password,
-    options: { emailRedirectTo: window.location.origin }
-   });
-
-   if (error) throw error;
-
-   localStorage.setItem("chating_pending_username", username);
-
-   if (data.session) {
-    await startApp(username);
-   } else {
-    setMode("login");
-    authMessage(
-     "Je account is aangemaakt. Controleer je e-mail en bevestig je adres. Daarna kun je hier inloggen.",
-     "success"
-    );
-   }
-  } else {
-   const { error } = await db.auth.signInWithPassword({ email, password });
-   if (error) throw error;
-
-   const pendingName = localStorage.getItem("chating_pending_username");
-   await startApp(pendingName || null);
+ if(!configured()){authMessage("De Supabase-gegevens zijn niet goed ingevuld.","error");return;}
+ const email=$("emailInput").value.trim(),password=$("passwordInput").value;
+ if(!email||password.length<10){authMessage("Vul je e-mailadres en een wachtwoord van minstens 10 tekens in.","error");return;}
+ if(busy)return;busy=true;$("authButton").disabled=true;
+ try{
+  if(mode==="signup"){
+   const username=$("usernameInput").value.trim().replace(/\s+/g," ");
+   if(username.length<2||username.length>24){authMessage("Je Chating-naam moet 2 tot 24 tekens hebben.","error");return;}
+   const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin}});if(error)throw error;
+   try{localStorage.setItem("chating_pending_username",username);}catch(e){}
+   if(data.session){await startApp(username);}else{setMode("login");authMessage("Je account is aangemaakt. Bevestig eerst je e-mailadres via de e-mail van Supabase. Log daarna hier in.","success");}
+  }else{
+   const {error}=await db.auth.signInWithPassword({email,password});if(error)throw error;
+   let pending=null;try{pending=localStorage.getItem("chating_pending_username");}catch(e){}
+   await startApp(pending);
   }
- } catch (error) {
-  authMessage("Er ging iets mis: " + error.message, "error");
- } finally {
-  busy = false;
-  $("authButton").disabled = false;
- }
+ }catch(error){authMessage("Er ging iets mis: "+(error.message||"Onbekende fout"),"error");}
+ finally{busy=false;$("authButton").disabled=false;}
 }
 
-async function startApp(requestedUsername=null) {
- const { data, error } = await db.auth.getUser();
- if (error) throw error;
- if (!data.user) return;
-
- currentUser = data.user;
-
- const { data: profile, error: profileError } = await db
-  .from("profiles")
-  .select("id, username")
-  .eq("id", currentUser.id)
-  .maybeSingle();
-
- if (profileError) throw profileError;
-
- if (!profile) {
-  const fallback = "user_" + currentUser.id.slice(0, 12);
-  const created = await db.from("profiles").insert({
-   id: currentUser.id,
-   username: fallback
-  });
-  if (created.error) throw created.error;
-  currentProfile = { id: currentUser.id, username: fallback };
- } else {
-  currentProfile = profile;
+async function startApp(requestedUsername=null){
+ const {data:userData,error:userError}=await db.auth.getUser();if(userError)throw userError;if(!userData.user)return;
+ currentUser=userData.user;
+ let profileResult=await db.from("profiles").select("id,username,friend_code").eq("id",currentUser.id).maybeSingle();
+ if(profileResult.error)throw profileResult.error;
+ if(!profileResult.data){
+  const fallback="user_"+currentUser.id.slice(0,10);
+  const created=await db.from("profiles").insert({id:currentUser.id,username:fallback});if(created.error)throw created.error;
+  profileResult=await db.from("profiles").select("id,username,friend_code").eq("id",currentUser.id).single();if(profileResult.error)throw profileResult.error;
  }
-
- if (
-  requestedUsername &&
-  currentProfile.username.startsWith("user_")
- ) {
-  const update = await db.from("profiles")
-   .update({ username: requestedUsername })
-   .eq("id", currentUser.id);
-
-  if (update.error) {
-   toast("Je account werkt, maar je gebruikersnaam kon niet worden opgeslagen: " + update.error.message);
-  } else {
-   currentProfile.username = requestedUsername;
-   localStorage.removeItem("chating_pending_username");
-  }
+ currentProfile=profileResult.data;
+ if(requestedUsername&&currentProfile.username.startsWith("user_")){
+  const updated=await db.from("profiles").update({username:requestedUsername}).eq("id",currentUser.id);
+  if(updated.error)toast("Je account werkt, maar je naam kon niet worden opgeslagen: "+updated.error.message);
+  else{try{localStorage.removeItem("chating_pending_username");}catch(e){}}
  }
-
- $("authScreen").classList.add("hidden");
- $("appScreen").classList.remove("hidden");
-
+ await refreshOwnProfile();
+ await loadContacts();
  await loadConversations();
- renderPage("home");
-}
-
-async function loadConversations() {
- const { data: memberships, error } = await db
-  .from("conversation_members")
-  .select("conversation_id")
-  .eq("user_id", currentUser.id);
-
- if (error) throw error;
-
- const ids = [...new Set((memberships || []).map(x => x.conversation_id))];
-
- if (!ids.length) {
-  conversations = [];
-  activeConversationId = null;
-  return;
- }
-
- const result = await db
-  .from("conversations")
-  .select("id, kind, title, created_at")
-  .in("id", ids)
-  .order("created_at", { ascending: false });
-
- if (result.error) throw result.error;
-
- conversations = result.data || [];
-
- if (!conversations.some(c => c.id === activeConversationId)) {
-  activeConversationId = conversations[0]?.id || null;
- }
-}
-
-function conversationTitle(conversation) {
- return conversation.title || (conversation.kind === "group" ? "Groep" : "Privéchat");
-}
-
-function renderPage(page) {
- currentPage = page;
-
- document.querySelectorAll("[data-page]").forEach(button => {
-  button.classList.toggle("active", button.dataset.page === page);
- });
-
- const titles = {
-  home: "Overzicht",
-  chats: "Chats",
-  people: "Vrienden zoeken",
-  groups: "Groepen",
-  profile: "Profiel"
- };
-
- $("pageTitle").textContent = titles[page] || "Chating";
-
- if (page === "home") renderHome();
- if (page === "chats") renderChats();
- if (page === "people") renderPeople();
- if (page === "groups") renderGroups();
- if (page === "profile") renderProfile();
-}
-
-function renderHome() {
- $("content").innerHTML = `
-  <section class="hero">
-   <h2>Welkom bij Chating, ${esc(currentProfile.username)}! 💜</h2>
-   <p>Leuk dat je er bent. Dit is jouw Chating-account.</p>
-  </section>
-  <div class="grid">
-   <section class="card">
-    <p class="muted">Mijn gesprekken</p>
-    <h2>${conversations.length}</h2>
-   </section>
-   <section class="card">
-    <p class="muted">Mijn gebruikersnaam</p>
-    <h2>@${esc(currentProfile.username)}</h2>
-   </section>
-  </div>
-  <section class="card">
-   <h3>Welkom bij de testversie</h3>
-   <p class="muted">Je kunt gebruikers zoeken, gesprekken starten en groepen maken. Test voorlopig alleen met jezelf of mensen die je kent.</p>
-  </section>`;
-}
-
-function renderPeople() {
- $("content").innerHTML = `
-  <section class="card">
-   <h3>Vrienden zoeken</h3>
-   <p class="muted">Zoek op Chating-gebruikersnaam. Test alleen met mensen die je kent.</p>
-   <form id="searchForm" class="row">
-    <input class="grow" id="searchName" maxlength="24" placeholder="Gebruikersnaam" required>
-    <button class="btn">Zoeken</button>
-   </form>
-   <div id="searchResults"></div>
-  </section>`;
-}
-
-async function searchPeople(event) {
- event.preventDefault();
-
- const query = $("searchName").value.trim();
- if (query.length < 2) {
-  toast("Typ minstens 2 tekens.");
-  return;
- }
-
- const resultsBox = $("searchResults");
- resultsBox.textContent = "Zoeken…";
-
- const { data, error } = await db
-  .from("profiles")
-  .select("id, username")
-  .ilike("username", "%" + query + "%")
-  .neq("id", currentUser.id)
-  .limit(10);
-
- if (error) {
-  resultsBox.textContent = "Zoeken lukte niet: " + error.message;
-  return;
- }
-
- resultsBox.innerHTML = (data || []).map(person => `
-  <div class="item">
-   <div class="avatar">${esc(initials(person.username))}</div>
-   <div class="grow"><strong>@${esc(person.username)}</strong></div>
-   <button class="btn secondary" data-start-user="${esc(person.id)}">Chat starten</button>
-  </div>
- `).join("") || '<div class="empty">Geen gebruikers gevonden.</div>';
-}
-
-async function startDirectChat(otherUserId) {
- if (otherUserId === currentUser.id) return;
-
- const { data: other, error: otherError } = await db
-  .from("profiles")
-  .select("id, username")
-  .eq("id", otherUserId)
-  .single();
-
- if (otherError) {
-  toast("Gebruiker niet gevonden: " + otherError.message);
-  return;
- }
-
- const title = "Chat met @" + other.username;
-
- const created = await db
-  .from("conversations")
-  .insert({
-   kind: "direct",
-   title,
-   created_by: currentUser.id
-  })
-  .select("id")
-  .single();
-
- if (created.error) {
-  toast("Chat maken lukte niet: " + created.error.message);
-  return;
- }
-
- const ownMember = await db.from("conversation_members").insert({
-  conversation_id: created.data.id,
-  user_id: currentUser.id,
-  role: "owner"
- });
-
- if (ownMember.error) {
-  toast("Je kon niet aan de chat worden toegevoegd: " + ownMember.error.message);
-  return;
- }
-
- const otherMember = await db.from("conversation_members").insert({
-  conversation_id: created.data.id,
-  user_id: otherUserId,
-  role: "member"
- });
-
- if (otherMember.error) {
-  toast("De andere gebruiker toevoegen lukte niet: " + otherMember.error.message);
-  return;
- }
-
- await loadConversations();
- activeConversationId = created.data.id;
+ loadBackground();
+ $("authScreen").classList.add("hidden");$("appScreen").classList.remove("hidden");
  renderPage("chats");
- toast("Privéchat aangemaakt!");
 }
+async function refreshOwnProfile(){const {data,error}=await db.from("profiles").select("id,username,friend_code").eq("id",currentUser.id).single();if(error)throw error;currentProfile=data;}
+async function loadContacts(){const {data,error}=await db.rpc("get_my_contacts");if(error)throw new Error("Contacten laden lukte niet. Controleer of je de Chating-SQL in Supabase hebt uitgevoerd. Details: "+error.message);contacts=data||[];}
+async function loadConversations(){const {data:memberships,error}=await db.from("conversation_members").select("conversation_id").eq("user_id",currentUser.id);if(error)throw error;const ids=[...new Set((memberships||[]).map(x=>x.conversation_id))];if(!ids.length){conversations=[];return;}const result=await db.from("conversations").select("id,kind,title,created_at").in("id",ids).order("created_at",{ascending:false});if(result.error)throw result.error;conversations=result.data||[];}
+function titleFor(c){return c.title||(c.kind==="group"?"Groep":"Chat");}
+function renderPage(page){stopRealtime();closeMenu();const titles={chats:"Chats",addContact:"Iemand toevoegen",groups:"Groep maken",groupName:"Groepsnaam",background:"Achtergrond",account:"Accountinfo",chat:"Chat"};$("pageTitle").textContent=titles[page]||"Chating";document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));if(page==="chats")renderChats();else if(page==="addContact")renderAddContact();else if(page==="groups")renderGroups();else if(page==="groupName")renderGroupName();else if(page==="background")renderBackground();else if(page==="account")renderAccount();else if(page==="chat")renderChat();}
 
-function renderChats() {
- const list = conversations.map(conversation => `
-  <div class="chat-entry ${conversation.id === activeConversationId ? "active" : ""}"
-       data-chat-id="${esc(conversation.id)}">
-   <strong>${esc(conversationTitle(conversation))}</strong>
-   <small>${conversation.kind === "group" ? "Groep" : "Privéchat"}</small>
-  </div>
- `).join("");
-
- const active = conversations.find(c => c.id === activeConversationId);
-
- $("content").innerHTML = `
-  <div class="chat-layout">
-   <section class="card chat-list">
-    <button id="goGroups" class="btn full">＋ Nieuwe groep</button>
-    ${list || '<div class="empty">Nog geen chats. Zoek eerst een gebruiker.</div>'}
-   </section>
-   <section class="card chat-window">
-    ${active ? chatWindowHTML(active) : '<div class="empty">Kies een gesprek of zoek iemand om te chatten.</div>'}
-   </section>
-  </div>`;
-
- if (active) {
-  loadMessages(active.id);
-  subscribeToMessages(active.id);
- }
-}
-
-function chatWindowHTML(conversation) {
- return `
-  <div class="chat-head">
-   <strong>${esc(conversationTitle(conversation))}</strong>
-   <div class="muted">${conversation.kind === "group" ? "Groepsgesprek" : "Privégesprek"}</div>
-  </div>
-  <div id="messages" class="messages">Berichten laden…</div>
-  <form id="sendForm" class="composer">
-   <input id="messageText" maxlength="4000" placeholder="Typ een bericht…" autocomplete="off" required>
-   <button type="button" class="btn secondary" id="addEmoji">😊</button>
-   <button class="btn" type="submit">Verstuur</button>
-  </form>`;
-}
-
-async function loadMessages(conversationId) {
- const box = $("messages");
- if (!box) return;
-
- const { data, error } = await db
-  .from("messages")
-  .select("id, sender_id, body, created_at")
-  .eq("conversation_id", conversationId)
-  .order("created_at", { ascending: true })
-  .limit(150);
-
- if (error) {
-  box.textContent = "Berichten laden lukte niet: " + error.message;
-  return;
- }
-
- box.innerHTML = (data || []).map(message => `
-  <div class="bubble ${message.sender_id === currentUser.id ? "mine" : ""}">
-   ${esc(message.body)}
-   <small>${esc(new Date(message.created_at).toLocaleTimeString("nl-BE", {
-    hour: "2-digit",
-    minute: "2-digit"
-   }))}</small>
-  </div>
- `).join("") || '<div class="empty">Nog geen berichten. Zeg hallo! 👋</div>';
-
- box.scrollTop = box.scrollHeight;
-}
-
-function subscribeToMessages(conversationId) {
- if (realtimeChannel) {
-  db.removeChannel(realtimeChannel);
-  realtimeChannel = null;
- }
-
- realtimeChannel = db
-  .channel("chating-" + conversationId)
-  .on(
-   "postgres_changes",
-   {
-    event: "INSERT",
-    schema: "public",
-    table: "messages",
-    filter: "conversation_id=eq." + conversationId
-   },
-   () => loadMessages(conversationId)
-  )
-  .subscribe();
-}
-
-async function sendMessage(event) {
- event.preventDefault();
-
- const input = $("messageText");
- const text = input.value.trim();
- const conversation = conversations.find(c => c.id === activeConversationId);
-
- if (!text || !conversation) return;
-
- const { error } = await db.from("messages").insert({
-  conversation_id: conversation.id,
-  sender_id: currentUser.id,
-  body: text
- });
-
- if (error) {
-  toast("Bericht niet verzonden: " + error.message);
-  return;
- }
-
- input.value = "";
- await loadMessages(conversation.id);
-}
-
-function renderGroups() {
- const groups = conversations.filter(c => c.kind === "group");
-
- $("content").innerHTML = `
+function renderChats(){
+ const groupChats=conversations.filter(c=>c.kind==="group");
+ const peopleHtml=contacts.map(person=>`<button class="contact-row" type="button" data-open-person="${esc(person.id)}"><span class="avatar">${esc(initials(person.username))}</span><span class="grow"><strong>${esc(person.username)}</strong><small>Tik om een chat te openen</small></span><span aria-hidden="true">›</span></button>`).join("");
+ const groupsHtml=groupChats.map(group=>`<button class="contact-row" type="button" data-open-group="${esc(group.id)}"><span class="avatar">👥</span><span class="grow"><strong>${esc(group.title||"Groep")}</strong><small>Groepsgesprek</small></span><span aria-hidden="true">›</span></button>`).join("");
+ $("content").innerHTML=`
   <section class="card">
-   <h3>Nieuwe groep maken</h3>
-   <p class="muted">Je kunt bekende testgebruikers toevoegen. Scheid meerdere gebruikersnamen met komma's.</p>
-   <form id="groupForm">
-    <div class="field">
-     <label for="groupTitle">Groepsnaam</label>
-     <input id="groupTitle" maxlength="60" placeholder="Bijvoorbeeld Chating vrienden" required>
-    </div>
-    <div class="field">
-     <label for="groupMembers">Gebruikersnamen (optioneel)</label>
-     <input id="groupMembers" placeholder="sam, noor">
-    </div>
-    <button class="btn">Groep maken</button>
-   </form>
+   <div class="section-title"><h3>Mijn mensen</h3><span class="muted">${contacts.length} contacten</span></div>
+   <div class="contact-list">${peopleHtml||`<div class="empty">Je hebt nog niemand toegevoegd.<br>Druk op het <strong>+</strong>-teken rechtsboven om iemand met een Chating-code toe te voegen.</div>`}</div>
   </section>
   <section class="card">
-   <h3>Mijn groepen</h3>
-   ${groups.map(group => `
-    <div class="item">
-     <div class="avatar">▦</div>
-     <div class="grow"><strong>${esc(group.title || "Groep")}</strong></div>
-     <button class="btn secondary" data-open-chat="${esc(group.id)}">Openen</button>
-    </div>
-   `).join("") || '<div class="empty">Je hebt nog geen groepen.</div>'}
+   <div class="section-title"><h3>Mijn groepen</h3><button class="btn secondary" type="button" data-menu-page="groups">＋ Groep maken</button></div>
+   <div class="contact-list">${groupsHtml||'<div class="empty">Je zit nog niet in een groep.</div>'}</div>
   </section>`;
 }
 
-async function createGroup(event) {
- event.preventDefault();
+function renderAddContact(){$("content").innerHTML=`<section class="card"><button class="btn ghost" type="button" data-page="chats">← Terug naar chats</button><h3>Iemand toevoegen</h3><p class="muted">Vraag de andere persoon om de Chating-code uit Accountinfo. Vul die code hier in.</p><form id="addContactForm"><div class="field"><label for="friendCodeInput">Chating-code</label><input id="friendCodeInput" maxlength="8" autocapitalize="characters" autocomplete="off" placeholder="Bijvoorbeeld A1B2C3D4" required></div><button class="btn" type="submit">Persoon toevoegen</button></form></section>`;}
+async function addContact(event){event.preventDefault();const code=$("friendCodeInput").value.trim().toUpperCase().replace(/\s/g,"");if(!/^[A-F0-9]{8}$/.test(code)){toast("Vul de volledige code van 8 tekens in.");return;}const {data,error}=await db.rpc("find_profile_by_friend_code",{p_code:code});if(error){toast("Code zoeken lukte niet: "+error.message);return;}const person=Array.isArray(data)?data[0]:data;if(!person){toast("Deze Chating-code is niet gevonden.");return;}if(person.id===currentUser.id){toast("Dit is jouw eigen code.");return;}const inserted=await db.from("contacts").insert({user_id:currentUser.id,contact_id:person.id});if(inserted.error){if(inserted.error.code==="23505")toast("Deze persoon staat al in je contacten.");else toast("Toevoegen lukte niet: "+inserted.error.message);return;}await loadContacts();toast(person.username+" is toegevoegd!");renderPage("chats");}
 
- const title = $("groupTitle").value.trim();
- if (title.length < 2) {
-  toast("Vul een groepsnaam in.");
-  return;
- }
-
- const created = await db.from("conversations")
-  .insert({
-   kind: "group",
-   title,
-   created_by: currentUser.id
-  })
-  .select("id")
-  .single();
-
- if (created.error) {
-  toast("Groep maken lukte niet: " + created.error.message);
-  return;
- }
-
- const owner = await db.from("conversation_members").insert({
-  conversation_id: created.data.id,
-  user_id: currentUser.id,
-  role: "owner"
- });
-
- if (owner.error) {
-  toast("Eigen lidmaatschap lukte niet: " + owner.error.message);
-  return;
- }
-
- const names = $("groupMembers").value
-  .split(",")
-  .map(name => name.trim())
-  .filter(Boolean);
-
- for (const name of names) {
-  const found = await db.from("profiles")
-   .select("id")
-   .ilike("username", name)
-   .maybeSingle();
-
-  if (found.data && found.data.id !== currentUser.id) {
-   const added = await db.from("conversation_members").insert({
-    conversation_id: created.data.id,
-    user_id: found.data.id,
-    role: "member"
-   });
-
-   if (added.error) {
-    toast("Kon " + name + " niet toevoegen: " + added.error.message);
-   }
+async function openPersonChat(personId){
+ const person=contacts.find(p=>p.id===personId);if(!person){toast("Contact niet gevonden.");return;}
+ try{
+  const {data:mine,error:mineError}=await db.from("conversation_members").select("conversation_id").eq("user_id",currentUser.id);if(mineError)throw mineError;
+  const ownIds=(mine||[]).map(x=>x.conversation_id);let existing=null;
+  if(ownIds.length){
+   const {data:theirs,error:theirError}=await db.from("conversation_members").select("conversation_id").eq("user_id",personId).in("conversation_id",ownIds);
+   if(!theirError&&theirs?.length){const shared=theirs.map(x=>x.conversation_id);const found=await db.from("conversations").select("id,kind,title,created_at").eq("kind","direct").in("id",shared).limit(1);if(!found.error&&found.data?.length)existing=found.data[0];}
   }
- }
-
- await loadConversations();
- activeConversationId = created.data.id;
- renderPage("chats");
- toast("Groep aangemaakt!");
+  if(existing){activeConversationId=existing.id;renderPage("chat");return;}
+  const created=await db.from("conversations").insert({kind:"direct",title:"Chat met "+person.username,created_by:currentUser.id}).select("id").single();if(created.error)throw created.error;
+  const members=await db.from("conversation_members").insert([{conversation_id:created.data.id,user_id:currentUser.id,role:"owner"},{conversation_id:created.data.id,user_id:personId,role:"member"}]);if(members.error)throw members.error;
+  await loadConversations();activeConversationId=created.data.id;renderPage("chat");
+ }catch(error){toast("Chat openen lukte niet: "+error.message);}
 }
 
-function renderProfile() {
- $("content").innerHTML = `
-  <section class="card">
-   <h3>Mijn profiel</h3>
-   <p class="muted">Je gebruikersnaam is zichtbaar voor aangemelde gebruikers die zoeken.</p>
-   <div class="field">
-    <label for="profileUsername">Gebruikersnaam</label>
-    <input id="profileUsername" maxlength="24" value="${esc(currentProfile.username)}">
-   </div>
-   <button id="saveProfile" class="btn">Gebruikersnaam opslaan</button>
-  </section>
-  <section class="card">
-   <h3>Account</h3>
-   <p class="muted">Ingelogd met: ${esc(currentUser.email || "")}</p>
-   <button id="profileLogout" class="btn danger">Uitloggen</button>
-  </section>`;
+function renderChat(){const active=conversations.find(c=>c.id===activeConversationId);if(!active){renderPage("chats");return;}
+ $("content").innerHTML=`<section class="card chat-window"><div class="chat-head"><button class="back-btn" type="button" data-page="chats" aria-label="Terug">‹</button><span class="avatar">${active.kind==="group"?"👥":esc(initials(active.title||"Chat"))}</span><div class="grow"><h3>${esc(titleFor(active))}</h3><div class="muted">${active.kind==="group"?"Groepsgesprek":"Privégesprek"}</div></div></div><div id="messages" class="messages">Berichten laden…</div><form id="sendForm" class="composer"><input id="messageText" maxlength="4000" placeholder="Typ een bericht…" autocomplete="off" required><button type="button" class="btn secondary" id="addEmoji" aria-label="Emoji">😊</button><button class="btn" type="submit">Verstuur</button></form></section>`;
+ loadMessages(active.id);subscribeToMessages(active.id);
 }
+async function loadMessages(conversationId){const box=$("messages");if(!box)return;const {data,error}=await db.from("messages").select("id,sender_id,body,created_at").eq("conversation_id",conversationId).order("created_at",{ascending:true}).limit(150);if(error){box.textContent="Berichten laden lukte niet: "+error.message;return;}box.innerHTML=(data||[]).map(m=>`<div class="bubble ${m.sender_id===currentUser.id?"mine":""}">${esc(m.body)}<small>${esc(new Date(m.created_at).toLocaleTimeString("nl-BE",{hour:"2-digit",minute:"2-digit"}))}</small></div>`).join("")||'<div class="empty">Nog geen berichten. Zeg hallo! 👋</div>';box.scrollTop=box.scrollHeight;}
+function subscribeToMessages(id){stopRealtime();realtimeChannel=db.channel("chating-"+id).on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:"conversation_id=eq."+id},()=>loadMessages(id)).subscribe();}
+async function sendMessage(event){event.preventDefault();const input=$("messageText"),body=input.value.trim();if(!body||!activeConversationId)return;const {error}=await db.from("messages").insert({conversation_id:activeConversationId,sender_id:currentUser.id,body});if(error){toast("Bericht niet verzonden: "+error.message);return;}input.value="";await loadMessages(activeConversationId);}
 
-async function saveProfile() {
- const username = $("profileUsername").value.trim().replace(/\s+/g, " ");
+function renderGroups(){selectedGroupMemberIds=[];const rows=contacts.map(p=>`<label class="member-choice"><input type="checkbox" value="${esc(p.id)}"><span class="avatar">${esc(initials(p.username))}</span><span class="grow"><strong>${esc(p.username)}</strong></span></label>`).join("");$("content").innerHTML=`<section class="card"><button class="btn ghost" type="button" data-page="chats">← Terug</button><h3>Kies mensen voor je groep</h3><p class="muted">Duid de mensen aan die je in de groep wilt zetten.</p>${rows||'<div class="empty">Je hebt nog geen contacten. Voeg eerst iemand toe met het plusje rechtsboven.</div>'}<button id="continueGroup" class="btn full" type="button" ${contacts.length?"":"disabled"}>Groep maken</button></section>`;}
+function renderGroupName(){$("content").innerHTML=`<section class="card"><button class="btn ghost" type="button" data-page="groups">← Terug</button><h3>Geef je groep een naam</h3><p class="muted">Je hebt ${selectedGroupMemberIds.length} ${selectedGroupMemberIds.length===1?"persoon":"personen"} geselecteerd.</p><form id="groupNameForm"><div class="field"><label for="groupNameInput">Groepsnaam</label><input id="groupNameInput" maxlength="60" placeholder="Bijvoorbeeld Mijn vrienden" required></div><button class="btn full" type="submit">Naam opslaan en groep maken</button></form></section>`;}
+async function saveGroup(event){event.preventDefault();const title=$("groupNameInput").value.trim();if(title.length<2){toast("Kies een groepsnaam van minstens 2 tekens.");return;}const created=await db.from("conversations").insert({kind:"group",title,created_by:currentUser.id}).select("id").single();if(created.error){toast("Groep maken lukte niet: "+created.error.message);return;}const memberRows=[{conversation_id:created.data.id,user_id:currentUser.id,role:"owner"},...selectedGroupMemberIds.map(id=>({conversation_id:created.data.id,user_id:id,role:"member"}))];const added=await db.from("conversation_members").insert(memberRows);if(added.error){toast("De groep is gemaakt, maar niet iedereen kon worden toegevoegd: "+added.error.message);return;}await loadConversations();activeConversationId=created.data.id;toast("Groep aangemaakt!");renderPage("chat");}
 
- if (username.length < 2 || username.length > 24) {
-  toast("De gebruikersnaam moet 2 tot 24 tekens hebben.");
-  return;
- }
+function renderAccount(){$("content").innerHTML=`<section class="card"><h3>Accountinfo</h3><p class="muted">Dit is je Chating-naam en jouw persoonlijke code. Deel je code alleen met mensen die je wilt toevoegen.</p><div class="field"><label for="accountName">Jouw naam</label><input id="accountName" maxlength="24" value="${esc(currentProfile.username)}"></div><button id="saveAccountName" class="btn" type="button">Naam opslaan</button><div class="field" style="margin-top:22px"><label>Jouw Chating-code</label><div class="code-box"><span class="friend-code">${esc(currentProfile.friend_code||"Nog geen code")}</span><button id="copyFriendCode" class="btn secondary" type="button">Code kopiëren</button></div><p class="muted">Andere mensen kunnen deze code invullen bij het plusje om jou toe te voegen.</p></div></section>`;}
+async function saveAccountName(){const username=$("accountName").value.trim().replace(/\s+/g," ");if(username.length<2||username.length>24){toast("Je naam moet 2 tot 24 tekens hebben.");return;}const {error}=await db.from("profiles").update({username}).eq("id",currentUser.id);if(error){toast("Naam opslaan lukte niet: "+error.message);return;}currentProfile.username=username;toast("Je naam is opgeslagen.");renderAccount();}
+async function copyFriendCode(){const code=currentProfile.friend_code;if(!code){toast("Je code is nog niet beschikbaar.");return;}try{await navigator.clipboard.writeText(code);toast("Je Chating-code is gekopieerd.");}catch(e){toast("Je code is "+code+". Je kunt hem zelf kopiëren.");}}
 
- const { error } = await db.from("profiles")
-  .update({ username })
-  .eq("id", currentUser.id);
+function renderBackground(){const saved=(()=>{try{return localStorage.getItem("chating_background");}catch(e){return null;}})()||backgrounds[0].value;const choices=backgrounds.map(b=>`<button class="color-choice ${b.value===saved?"selected":""}" type="button" data-bg-color="${b.value}"><span style="background:${b.value}"></span>${b.name}</button>`).join("");$("content").innerHTML=`<section class="card"><button class="btn ghost" type="button" data-page="chats">← Terug</button><h3>Achtergrond kiezen</h3><p class="muted">Kies de kleur die je achter je Chating-pagina wilt zien. De keuze wordt op dit toestel onthouden.</p><div class="color-grid">${choices}</div></section>`;}
+function logout(){stopRealtime();db.auth.signOut().then(()=>{currentUser=null;currentProfile=null;contacts=[];conversations=[];activeConversationId=null;$("appScreen").classList.add("hidden");$("authScreen").classList.remove("hidden");authMessage("Je bent uitgelogd.");}).catch(e=>toast("Uitloggen lukte niet: "+e.message));}
 
- if (error) {
-  toast("Opslaan lukte niet: " + error.message);
-  return;
- }
-
- currentProfile.username = username;
- toast("Gebruikersnaam opgeslagen!");
- renderProfile();
-}
-
-async function logout() {
- if (realtimeChannel) {
-  await db.removeChannel(realtimeChannel);
-  realtimeChannel = null;
- }
-
- await db.auth.signOut();
- currentUser = null;
- currentProfile = null;
- conversations = [];
- activeConversationId = null;
-
- $("appScreen").classList.add("hidden");
- $("authScreen").classList.remove("hidden");
- authMessage("Je bent uitgelogd.");
-}
-
-// Alle knoppen en formulieren koppelen
-$("loginTab").addEventListener("click", () => setMode("login"));
-$("signupTab").addEventListener("click", () => setMode("signup"));
-$("authForm").addEventListener("submit", handleAuthentication);
-$("logoutButton").addEventListener("click", logout);
-$("newChatButton").addEventListener("click", () => renderPage("people"));
-
-document.addEventListener("click", async event => {
- const nav = event.target.closest("[data-page]");
- if (nav) {
-  renderPage(nav.dataset.page);
-  return;
- }
-
- const userButton = event.target.closest("[data-start-user]");
- if (userButton) {
-  await startDirectChat(userButton.dataset.startUser);
-  return;
- }
-
- const chatButton = event.target.closest("[data-chat-id]");
- if (chatButton) {
-  activeConversationId = chatButton.dataset.chatId;
-  renderPage("chats");
-  return;
- }
-
- const openButton = event.target.closest("[data-open-chat]");
- if (openButton) {
-  activeConversationId = openButton.dataset.openChat;
-  renderPage("chats");
-  return;
- }
-
- if (event.target.id === "goGroups") renderPage("groups");
-
- if (event.target.id === "addEmoji") {
-  const input = $("messageText");
-  if (input) {
-   input.value += " 😊";
-   input.focus();
-  }
- }
-
- if (event.target.id === "saveProfile") await saveProfile();
- if (event.target.id === "profileLogout") await logout();
+$("loginTab").addEventListener("click",()=>setMode("login"));$("signupTab").addEventListener("click",()=>setMode("signup"));$("authForm").addEventListener("submit",handleAuthentication);
+$("logoutButton").addEventListener("click",logout);$("addContactButton").addEventListener("click",()=>renderPage("addContact"));
+$("moreButton").addEventListener("click",event=>{event.stopPropagation();$("moreMenu").classList.toggle("hidden");});
+document.addEventListener("click",async event=>{
+ const pageButton=event.target.closest("[data-page]");if(pageButton){renderPage(pageButton.dataset.page);return;}
+ const menuButton=event.target.closest("[data-menu-page]");if(menuButton){renderPage(menuButton.dataset.menuPage);return;}
+ const personButton=event.target.closest("[data-open-person]");if(personButton){await openPersonChat(personButton.dataset.openPerson);return;}
+ const groupButton=event.target.closest("[data-open-group]");if(groupButton){activeConversationId=groupButton.dataset.openGroup;renderPage("chat");return;}
+ if(event.target.id==="continueGroup"){selectedGroupMemberIds=[...document.querySelectorAll(".member-choice input:checked")].map(x=>x.value);if(!selectedGroupMemberIds.length){toast("Duid minstens één persoon aan.");return;}renderPage("groupName");return;}
+ if(event.target.id==="saveAccountName"){await saveAccountName();return;}
+ if(event.target.id==="copyFriendCode"){await copyFriendCode();return;}
+ const bgButton=event.target.closest("[data-bg-color]");if(bgButton){applyBackground(bgButton.dataset.bgColor);renderBackground();toast("Achtergrondkleur aangepast.");return;}
+ if(event.target.id==="addEmoji"){const input=$("messageText");if(input){input.value+=" 😊";input.focus();}}
+ if(!event.target.closest(".menu-wrap"))closeMenu();
 });
+document.addEventListener("submit",async event=>{if(event.target.id==="addContactForm")await addContact(event);if(event.target.id==="groupNameForm")await saveGroup(event);if(event.target.id==="sendForm")await sendMessage(event);});
 
-document.addEventListener("submit", async event => {
- if (event.target.id === "sendForm") await sendMessage(event);
- if (event.target.id === "searchForm") await searchPeople(event);
- if (event.target.id === "groupForm") await createGroup(event);
-});
-
-// Verbinding pas starten als de gegevens correct zijn ingevuld
-async function initialise() {
- if (!configured()) {
-  authMessage(
-   "De Supabase-gegevens zijn nog niet ingevuld. Vervang bovenaan de twee voorbeeldteksten door jouw eigen Project URL en Publishable key."
-  );
-  return;
- }
-
- try {
-  db = window.supabase.createClient(
-   SUPABASE_URL,
-   SUPABASE_PUBLISHABLE_KEY
-  );
-
-  const { data, error } = await db.auth.getSession();
-  if (error) throw error;
-
-  if (data.session) {
-   const pendingName = localStorage.getItem("chating_pending_username");
-   await startApp(pendingName || null);
-  } else {
-   authMessage("Chating is verbonden. Je kunt inloggen of een account maken.", "success");
-  }
- } catch (error) {
-  authMessage("Supabase kon niet worden gestart: " + error.message, "error");
- }
-}
-
-setMode("login");
-initialise();
-
+async function initialise(){if(!configured()){authMessage("De Supabase-gegevens ontbreken.","error");return;}try{db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);const {data,error}=await db.auth.getSession();if(error)throw error;if(data.session){let pending=null;try{pending=localStorage.getItem("chating_pending_username");}catch(e){}await startApp(pending);}else{authMessage("Chating is verbonden. Je kunt inloggen of een account maken.","success");}}catch(error){authMessage("Chating kon niet worden gestart: "+error.message+" Controleer ook of de nieuwe SQL-instellingen in Supabase zijn uitgevoerd.","error");}}
+setMode("login");initialise();
 })();
 </script>
 </body>
